@@ -1,0 +1,1272 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nivelo - Painel de Controle</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        :root {
+            --bg-main: #000000; /* Preto Absoluto */
+            --bg-card: #121212; /* Grafite Nobre */
+            --bg-input: #1A1A1A; /* Inputs */
+            --accent-primary: #E50914; /* Vermelho Nivelo */
+            --accent-hover: #B80710;
+            --accent-success: #10B981;
+            --accent-warning: #F59E0B;
+            --accent-danger: #E50914;
+            --text-main: #F3F4F6;
+            --text-muted: #A3A3A3;
+            --border-color: #262626;
+            --font-sans: 'Plus Jakarta Sans', sans-serif;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: var(--font-sans);
+            -webkit-font-smoothing: antialiased;
+        }
+
+        body {
+            background-color: var(--bg-main);
+            color: var(--text-main);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow-x: hidden;
+        }
+
+        .fade-in {
+            animation: fadeIn 0.4s ease-out forwards;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* CONTAINER DE AUTENTICAÇÃO */
+        .auth-container {
+            width: 100%;
+            max-width: 440px;
+            padding: 40px 24px;
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 24px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.9);
+            text-align: center;
+            margin: 16px;
+        }
+
+        .auth-logo {
+            font-size: 32px;
+            font-weight: 800;
+            letter-spacing: -1px;
+            margin-bottom: 8px;
+            color: var(--text-main);
+        }
+
+        .auth-logo span { color: var(--accent-primary); }
+
+        .auth-subtitle {
+            font-size: 14px;
+            color: var(--text-muted);
+            margin-bottom: 24px;
+        }
+
+        .social-auth-buttons {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+            margin-bottom: 24px;
+        }
+
+        .social-btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            background: var(--bg-input);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 12px;
+            color: var(--text-main);
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .social-btn:hover {
+            border-color: var(--accent-primary);
+            background: #1f1f1f;
+        }
+
+        .divider {
+            display: flex;
+            align-items: center;
+            text-align: center;
+            color: var(--text-muted);
+            font-size: 12px;
+            margin-bottom: 24px;
+        }
+
+        .divider::before, .divider::after {
+            content: '';
+            flex: 1;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .tabs-auth {
+            display: flex;
+            background: var(--bg-input);
+            padding: 6px;
+            border-radius: 12px;
+            margin-bottom: 24px;
+            border: 1px solid var(--border-color);
+        }
+
+        .tab-btn {
+            flex: 1;
+            background: transparent;
+            border: none;
+            color: var(--text-muted);
+            padding: 10px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            border-radius: 8px;
+            transition: all 0.2s;
+        }
+
+        .tab-btn.active {
+            background: var(--bg-card);
+            color: var(--text-main);
+            border: 1px solid var(--border-color);
+        }
+
+        .form-group {
+            text-align: left;
+            margin-bottom: 18px;
+            position: relative;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 13px;
+            font-weight: 500;
+            color: var(--text-muted);
+            margin-bottom: 8px;
+        }
+
+        .input-wrapper { position: relative; }
+
+        .input-wrapper i {
+            position: absolute;
+            left: 14px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--text-muted);
+            width: 18px;
+            height: 18px;
+        }
+
+        .form-group input, .form-group select {
+            width: 100%;
+            background: var(--bg-input);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 14px 14px 14px 44px;
+            color: var(--text-main);
+            font-size: 14px;
+            transition: all 0.2s;
+        }
+
+        .form-group input:focus, .form-group select:focus {
+            outline: none;
+            border-color: var(--accent-primary);
+        }
+
+        .submit-btn {
+            width: 100%;
+            background: var(--accent-primary);
+            color: #fff;
+            border: none;
+            border-radius: 12px;
+            padding: 14px;
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        .submit-btn:hover { background: var(--accent-hover); }
+
+        .notification {
+            position: fixed;
+            bottom: 24px;
+            right: 24px;
+            left: 24px;
+            background: var(--bg-card);
+            border-left: 4px solid var(--accent-primary);
+            padding: 16px 24px;
+            border-radius: 12px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.5);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            transform: translateY(100px);
+            opacity: 0;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            z-index: 9999;
+        }
+
+        .notification.show { transform: translateY(0); opacity: 1; }
+
+        @media (min-width: 768px) {
+            .notification { left: auto; max-width: 400px; }
+        }
+
+        /* PAINEL PRINCIPAL RESPONSIVO */
+        .app-container {
+            display: none;
+            width: 100%;
+            min-height: 100vh;
+            background: var(--bg-main);
+        }
+
+        /* Sidebar vira Bottombar no mobile */
+        .sidebar {
+            width: 100%;
+            height: 65px;
+            background: rgba(18, 18, 18, 0.95);
+            backdrop-filter: blur(10px);
+            border-top: 1px solid var(--border-color);
+            border-right: none;
+            position: fixed;
+            bottom: 0;
+            top: auto;
+            left: 0;
+            display: flex;
+            flex-direction: row;
+            justify-content: space-around;
+            align-items: center;
+            padding: 0 12px;
+            z-index: 1000;
+        }
+
+        .main-content {
+            margin-left: 0;
+            padding: 24px 16px 90px 16px;
+            width: 100%;
+        }
+
+        .brand { display: none; }
+
+        .nav-menu {
+            list-style: none;
+            display: flex;
+            flex-direction: row;
+            width: 100%;
+            justify-content: space-around;
+            gap: 4px;
+        }
+
+        .nav-item { width: 100%; max-width: 120px; }
+
+        .nav-item a {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 4px;
+            padding: 8px 4px;
+            color: var(--text-muted);
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 10px;
+            border-radius: 8px;
+            transition: all 0.2s;
+            text-align: center;
+        }
+
+        .nav-item.active a, .nav-item a:hover { 
+            background: transparent; 
+            color: var(--text-main); 
+        }
+        
+        .nav-item.active a {
+            border-left: none;
+            border-top: 3px solid var(--accent-primary);
+            border-radius: 0;
+            color: var(--accent-primary);
+        }
+
+        .nav-item a i {
+            width: 20px;
+            height: 20px;
+        }
+
+        .topbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 24px;
+            gap: 12px;
+        }
+
+        .user-profile {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            background: var(--bg-card);
+            padding: 6px 12px;
+            border-radius: 30px;
+            border: 1px solid var(--border-color);
+        }
+
+        .user-profile span {
+            display: none; /* Esconde o nome longo em telas muito pequenas */
+        }
+
+        .avatar {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            background: var(--accent-primary);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 14px;
+        }
+
+        .metrics-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 16px;
+            margin-bottom: 24px;
+        }
+
+        .metric-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            padding: 20px;
+            border-radius: 16px;
+        }
+
+        .metric-label {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-bottom: 6px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .metric-value { font-size: 22px; font-weight: 700; }
+
+        .section-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 20px;
+            padding: 20px;
+            margin-bottom: 24px;
+        }
+
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .section-title { font-size: 16px; font-weight: 600; }
+
+        /* Ajuste do formulário para empilhar corretamente */
+        .order-form-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 12px;
+        }
+
+        .table-responsive { width: 100%; }
+
+        /* ENGINE DE RESPONSIVIDADE DE TABELAS (TRANSFORMA EM CARDS NO MOBILE) */
+        @media (max-width: 991px) {
+            table, thead, tbody, th, td, tr { 
+                display: block; 
+            }
+            
+            thead tr { 
+                position: absolute;
+                top: -9999px;
+                left: -9999px;
+            }
+            
+            tr { 
+                border: 1px solid var(--border-color); 
+                border-radius: 16px;
+                background: var(--bg-input);
+                margin-bottom: 16px;
+                padding: 12px;
+            }
+            
+            td { 
+                border: none;
+                border-bottom: 1px solid rgba(38, 38, 38, 0.5); 
+                position: relative;
+                padding-left: 45% !important; 
+                text-align: right !important;
+                min-height: 40px;
+                display: flex;
+                align-items: center;
+                justify-content: flex-end;
+            }
+
+            td:last-child {
+                border-bottom: none;
+            }
+            
+            td::before { 
+                position: absolute;
+                left: 12px;
+                width: 40%; 
+                padding-right: 10px; 
+                white-space: nowrap;
+                text-align: left;
+                font-weight: 600;
+                color: var(--text-muted);
+                font-size: 12px;
+            }
+
+            /* Labels Dinâmicos do Histórico */
+            #orders-table-body td:nth-of-type(1)::before { content: "Descrição"; }
+            #orders-table-body td:nth-of-type(2)::before { content: "Qtd"; }
+            #orders-table-body td:nth-of-type(3)::before { content: "V. Unitário"; }
+            #orders-table-body td:nth-of-type(4)::before { content: "Total Bruto"; }
+            #orders-table-body td:nth-of-type(5)::before { content: "Gastos"; }
+            #orders-table-body td:nth-of-type(6)::before { content: "Lucro Líquido"; }
+            #orders-table-body td:nth-of-type(7)::before { content: "V. Recebido"; }
+            #orders-table-body td:nth-of-type(8)::before { content: "A Receber"; }
+            #orders-table-body td:nth-of-type(9)::before { content: "Status"; }
+            #orders-table-body td:nth-of-type(10)::before { content: "Ações"; }
+
+            /* Labels Dinâmicos dos Pedidos */
+            #pedidos-table-body td:nth-of-type(1)::before { content: "ID"; }
+            #pedidos-table-body td:nth-of-type(2)::before { content: "Cliente"; }
+            #pedidos-table-body td:nth-of-type(3)::before { content: "Item / Projeto"; }
+            #pedidos-table-body td:nth-of-type(4)::before { content: "Prazo"; }
+            #pedidos-table-body td:nth-of-type(5)::before { content: "Produção"; }
+            #pedidos-table-body td:nth-of-type(6)::before { content: "Ações"; }
+
+            .table-input, .status-select {
+                width: 100% !important;
+                max-width: 160px;
+                text-align: right;
+            }
+        }
+
+        /* MEDIA QUERIES PARA FORMATO DESKTOP (RESTAURA O LAYOUT ORIGINAL) */
+        @media (min-width: 992px) {
+            .sidebar {
+                width: 260px;
+                height: auto;
+                border-right: 1px solid var(--border-color);
+                border-top: none;
+                position: fixed;
+                top: 0;
+                bottom: 0;
+                left: 0;
+                display: flex;
+                flex-direction: column;
+                justify-content: flex-start;
+                padding: 24px;
+                background: var(--bg-card);
+                backdrop-filter: none;
+            }
+
+            .main-content {
+                margin-left: 260px;
+                padding: 40px;
+                width: calc(100% - 260px);
+            }
+
+            .brand {
+                display: flex;
+                font-size: 24px;
+                font-weight: 800;
+                margin-bottom: 40px;
+                align-items: center;
+                gap: 10px;
+                letter-spacing: -0.5px;
+            }
+            .brand span { color: var(--accent-primary); }
+
+            .nav-menu {
+                flex-direction: column;
+                justify-content: flex-start;
+                gap: 8px;
+            }
+
+            .nav-item { max-width: none; }
+
+            .nav-item a {
+                flex-direction: row;
+                align-items: center;
+                justify-content: flex-start;
+                gap: 12px;
+                padding: 12px 16px;
+                font-size: 14px;
+                border-radius: 12px;
+            }
+
+            .nav-item.active a {
+                border-top: none;
+                border-left: 4px solid var(--accent-primary);
+                border-radius: 0 12px 12px 0;
+                padding-left: 12px;
+                color: var(--text-main);
+                background: var(--bg-input); 
+            }
+
+            .user-profile span { display: inline; }
+            .metrics-grid { grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 24px; }
+            .order-form-grid { grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 16px; }
+            
+            /* Restaura visual padrão da tabela estruturada */
+            table { width: 100%; border-collapse: collapse; text-align: left; display: table; }
+            thead { display: table-header-group; }
+            tbody { display: table-row-group; }
+            tr { display: table-row; border: none; background: transparent; margin-bottom: 0; padding: 0; }
+            th, td { display: table-cell; padding: 14px 16px; border-bottom: 1px solid var(--border-color); text-align: left !important; }
+            td::before { display: none; }
+            td { padding-left: 16px !important; }
+            .table-input { width: 100px !important; text-align: left; }
+            .status-select { width: auto !important; text-align: left; }
+        }
+
+        .table-input {
+            background: var(--bg-input);
+            border: 1px solid var(--border-color);
+            color: var(--text-main);
+            padding: 6px 10px;
+            border-radius: 8px;
+            font-size: 13px;
+        }
+
+        .table-input:focus { outline: none; border-color: var(--accent-primary); }
+
+        .status-select {
+            background: var(--bg-input);
+            border: 1px solid var(--border-color);
+            color: var(--text-main);
+            padding: 6px 8px;
+            border-radius: 8px;
+            font-size: 13px;
+        }
+
+        .action-btn.delete { color: var(--accent-danger); background: transparent; border: none; cursor: pointer; }
+        
+        .app-view { display: none; }
+        .app-view.active { display: block; }
+    </style>
+</head>
+<body>
+
+    <div id="notification" class="notification">
+        <i data-lucide="info"></i>
+        <span id="notification-text">Aviso</span>
+    </div>
+
+    <!-- TELA DE AUTENTICAÇÃO -->
+    <div id="auth-screen" class="auth-container fade-in">
+        <div class="auth-logo">Nivelo<span>.</span></div>
+        <p class="auth-subtitle">Controle de Produção, Movimentações e Margem Direta</p>
+
+        <div class="social-auth-buttons">
+            <button class="social-btn" onclick="simulateSocialLogin('Google')">
+                <i data-lucide="chrome" style="width:16px; color:#EA4335;"></i> Google
+            </button>
+            <button class="social-btn" onclick="simulateSocialLogin('Facebook')">
+                <i data-lucide="facebook" style="width:16px; color:#1877F2;"></i> Facebook
+            </button>
+        </div>
+
+        <div class="divider">ou acesse manualmente</div>
+
+        <div class="tabs-auth">
+            <button id="tab-login" class="tab-btn active" onclick="switchTab('login')">Acessar</button>
+            <button id="tab-register" class="tab-btn" onclick="switchTab('register')">Cadastrar</button>
+        </div>
+
+        <form id="login-form" onsubmit="handleLogin(event)">
+            <div class="form-group">
+                <label>E-mail ou Usuário</label>
+                <div class="input-wrapper">
+                    <i data-lucide="mail"></i>
+                    <input type="text" id="login-email" value="admin" required>
+                </div>
+            </div>
+            <div class="form-group">
+                <label>Senha</label>
+                <div class="input-wrapper">
+                    <i data-lucide="lock"></i>
+                    <input type="password" id="login-password" value="1234" required>
+                </div>
+            </div>
+            <button type="submit" class="submit-btn">Entrar no Painel</button>
+        </form>
+
+        <form id="register-form" onsubmit="handleRegister(event)" style="display: none;">
+            <div class="form-group">
+                <label>Nome Completo / Fantasia</label>
+                <div class="input-wrapper">
+                    <i data-lucide="user"></i>
+                    <input type="text" id="reg-name" placeholder="Ex: Regina Vieira" required>
+                </div>
+            </div>
+            <div class="form-group">
+                <label>E-mail</label>
+                <div class="input-wrapper">
+                    <i data-lucide="mail"></i>
+                    <input type="email" id="reg-email" required>
+                </div>
+            </div>
+            <div class="form-group">
+                <label>Crie sua Senha</label>
+                <div class="input-wrapper">
+                    <i data-lucide="lock"></i>
+                    <input type="password" id="reg-password" minlength="4" required>
+                </div>
+            </div>
+            <button type="submit" class="submit-btn">Criar Conta & Entrar</button>
+        </form>
+    </div>
+
+    <!-- PAINEL DE CONTROLE -->
+    <div id="app-screen" class="app-container">
+        <aside class="sidebar">
+            <div class="brand">Nivelo<span>.</span></div>
+            <ul class="nav-menu">
+                <li class="nav-item active" id="menu-financeiro" onclick="navigateTo('financeiro')">
+                    <a href="#"><i data-lucide="layout-dashboard"></i>Financeiro</a>
+                </li>
+                <li class="nav-item" id="menu-pedidos" onclick="navigateTo('pedidos')">
+                    <a href="#"><i data-lucide="shopping-bag"></i>Pedidos</a>
+                </li>
+                <li class="nav-item" id="menu-config" onclick="navigateTo('configuracoes')">
+                    <a href="#"><i data-lucide="settings"></i>Perfil</a>
+                </li>
+            </ul>
+        </aside>
+
+        <main class="main-content">
+            <header class="topbar">
+                <h1 style="font-size: 20px; font-weight: 700;" id="page-title">Financeiro / OS</h1>
+                <div class="user-profile">
+                    <div class="avatar" id="user-avatar">R</div>
+                    <span id="user-display-name">Regina Vieira</span>
+                </div>
+            </header>
+
+            <!-- ABA FINANCEIRO / OS -->
+            <div id="view-financeiro" class="app-view active">
+                <section class="metrics-grid">
+                    <div class="metric-card">
+                        <div class="metric-label">Faturamento Bruto <i data-lucide="banknote" style="color: var(--accent-primary); width:16px;"></i></div>
+                        <div class="metric-value" id="metric-bruto">R$ 0,00</div>
+                    </div>
+                    <div class="metric-card" style="border-color: rgba(16, 185, 129, 0.4); background: linear-gradient(135deg, #121212 0%, #0c201a 100%);">
+                        <div class="metric-label">LUCRO REAL <i data-lucide="sparkles" style="color: var(--accent-success); width:16px;"></i></div>
+                        <div class="metric-value" id="metric-lucro" style="color: var(--accent-success);">R$ 0,00</div>
+                    </div>
+                    <div class="metric-card">
+                        <div class="metric-label">Saldo Pendente <i data-lucide="clock" style="color: var(--accent-warning); width:16px;"></i></div>
+                        <div class="metric-value" id="metric-saldo" style="color: var(--accent-warning);">R$ 0,00</div>
+                    </div>
+                </section>
+
+                <!-- Lançamento de Ordens -->
+                <section class="section-card">
+                    <div class="section-header"><h2 class="section-title">Lançar Nova OS</h2></div>
+                    <form id="order-form" onsubmit="handleAddOrder(event)">
+                        <div class="order-form-grid">
+                            <div class="form-group">
+                                <label>Descrição do Serviço</label>
+                                <input type="text" id="order-desc" placeholder="Ex: Arte de Camisa" required>
+                            </div>
+                            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px;">
+                                <div class="form-group">
+                                    <label>V. Unitário (R$)</label>
+                                    <input type="number" step="0.01" id="order-val" required>
+                                </div>
+                                <div class="form-group">
+                                    <label>Qtd</label>
+                                    <input type="number" id="order-qty" value="1" required>
+                                </div>
+                            </div>
+                            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px;">
+                                <div class="form-group">
+                                    <label>Custos (R$)</label>
+                                    <input type="number" step="0.01" id="order-gastos" value="0.00">
+                                </div>
+                                <div class="form-group">
+                                    <label>Recebido (R$)</label>
+                                    <input type="number" step="0.01" id="order-paid" value="0.00">
+                                </div>
+                            </div>
+                            <button type="submit" class="submit-btn" style="height: 48px; margin-top: 4px;">Lançar OS</button>
+                        </div>
+                    </form>
+                </section>
+
+                <!-- Tabela Histórica -->
+                <section class="section-card">
+                    <div class="section-header"><h2 class="section-title">Histórico de Movimentações</h2></div>
+                    <div class="table-responsive">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Descrição</th>
+                                    <th>Qtd</th>
+                                    <th>V. Unitário</th>
+                                    <th>Total Bruto</th>
+                                    <th style="color: var(--accent-danger);">Gastos</th>
+                                    <th style="color: var(--accent-success);">Lucro Líquido</th>
+                                    <th>V. Recebido</th>
+                                    <th>A Receber</th>
+                                    <th>Status</th>
+                                    <th style="text-align: right;">Ações</th>
+                                </tr>
+                            </thead>
+                            <tbody id="orders-table-body"></tbody>
+                        </table>
+                    </div>
+                </section>
+            </div>
+
+            <!-- OPÇÃO DE PEDIDOS -->
+            <div id="view-pedidos" class="app-view">
+                <section class="section-card">
+                    <div class="section-header"><h2 class="section-title">Gerenciador de Pedidos</h2></div>
+                    <form id="order-status-form" onsubmit="handleAddPedido(event)" style="margin-bottom: 28px;">
+                        <div class="order-form-grid">
+                            <div class="form-group">
+                                <label>Cliente</label>
+                                <input type="text" id="pedido-cliente" placeholder="Ex: Vôlei Água Branca" required>
+                            </div>
+                            <div class="form-group">
+                                <label>Item / Projeto</label>
+                                <input type="text" id="pedido-item" placeholder="Ex: Uniforme Corporativo" required>
+                            </div>
+                            <div class="form-group">
+                                <label>Prazo de Entrega</label>
+                                <input type="date" id="pedido-data" required>
+                            </div>
+                            <button type="submit" class="submit-btn" style="height: 48px; margin-top: 4px;">Registrar Pedido</button>
+                        </div>
+                    </form>
+
+                    <div class="table-responsive">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>ID</th>
+                                    <th>Cliente</th>
+                                    <th>Item / Projeto</th>
+                                    <th>Prazo</th>
+                                    <th>Etapa de Production</th>
+                                    <th style="text-align: right;">Ações</th>
+                                </tr>
+                            </thead>
+                            <tbody id="pedidos-table-body"></tbody>
+                        </table>
+                    </div>
+                </section>
+            </div>
+
+            <!-- CONFIGURAÇÕES DE PERFIL -->
+            <div id="view-configuracoes" class="app-view">
+                <section class="section-card" style="max-width: 600px;">
+                    <div class="section-header"><h2 class="section-title">Informações Profissionais</h2></div>
+                    <form onsubmit="handleUpdateProfile(event)">
+                        <div class="form-group">
+                            <label>Nome do Usuário / Estúdio</label>
+                            <div class="input-wrapper">
+                                <i data-lucide="user"></i>
+                                <input type="text" id="profile-name" value="Regina Vieira" required>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label>E-mail Associado</label>
+                            <div class="input-wrapper">
+                                <i data-lucide="mail"></i>
+                                <input type="email" id="profile-email" value="regina@nivelo.com" required>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label>Alterar Senha de Acesso</label>
+                            <div class="input-wrapper">
+                                <i data-lucide="lock"></i>
+                                <input type="password" id="profile-pass" placeholder="Insira uma nova senha se desejar">
+                            </div>
+                        </div>
+                        <div style="display: flex; flex-direction: column; gap: 12px; margin-top: 24px;">
+                            <button type="submit" class="submit-btn">Salvar Alterações</button>
+                            <button type="button" class="submit-btn" onclick="handleForceClearAll()" style="background: transparent; border: 1px solid var(--border-color); color: var(--accent-danger);">Zerar Todo o Painel</button>
+                        </div>
+                    </form>
+                </section>
+            </div>
+        </main>
+    </div>
+
+    <script>
+        if(localStorage.getItem('nox_pedidos') || localStorage.getItem('nox_orders')) {
+            localStorage.removeItem('nox_pedidos');
+            localStorage.removeItem('nox_orders');
+        }
+
+        lucide.createIcons();
+
+        if (!localStorage.getItem('nivelo_users')) {
+            localStorage.setItem('nivelo_users', JSON.stringify([{ name: 'Regina Vieira', email: 'admin', password: '1234' }]));
+        }
+        if (!localStorage.getItem('nivelo_orders')) {
+            localStorage.setItem('nivelo_orders', JSON.stringify([]));
+        }
+        if (!localStorage.getItem('nivelo_pedidos')) {
+            localStorage.setItem('nivelo_pedidos', JSON.stringify([]));
+        }
+
+        let currentUser = null;
+
+        function switchTab(mode) {
+            document.getElementById('login-form').style.display = mode === 'login' ? 'block' : 'none';
+            document.getElementById('register-form').style.display = mode === 'register' ? 'block' : 'none';
+            document.getElementById('tab-login').classList.toggle('active', mode === 'login');
+            document.getElementById('tab-register').classList.toggle('active', mode === 'register');
+        }
+
+        function showToast(text, type='info') {
+            const toast = document.getElementById('notification');
+            const targetText = document.getElementById('notification-text');
+            if (targetText) targetText.textContent = text;
+            
+            toast.className = 'notification show';
+            toast.style.borderLeftColor = type === 'success' ? 'var(--accent-success)' : (type === 'danger' ? 'var(--accent-danger)' : 'var(--accent-primary)');
+            setTimeout(() => toast.classList.remove('show'), 3000);
+        }
+
+        function navigateTo(viewName) {
+            document.querySelectorAll('.app-view').forEach(v => v.classList.remove('active'));
+            document.querySelectorAll('.nav-item').forEach(i => i.classList.remove('active'));
+
+            const targetView = document.getElementById(`view-${viewName}`);
+            const targetMenu = document.getElementById(`menu-${viewName}`);
+            
+            if (targetView) targetView.classList.add('active');
+            if (targetMenu) targetMenu.classList.add('active');
+
+            const titles = { 'financeiro': 'Financeiro / OS', 'pedidos': 'Gerenciamento de Pedidos', 'configuracoes': 'Configurações de Perfil' };
+            const pageTitle = document.getElementById('page-title');
+            if (pageTitle) pageTitle.textContent = titles[viewName] || 'Painel';
+            window.scrollTo({top: 0, behavior: 'smooth'});
+        }
+
+        function simulateSocialLogin(provider) {
+            const width = 500, height = 600;
+            const left = (screen.width / 2) - (width / 2);
+            const top = (screen.height / 2) - (height / 2);
+            const popup = window.open('', 'auth_popup', `width=${width},height=${height},top=${top},left=${left}`);
+            
+            popup.document.write(`
+                <html>
+                <head>
+                    <title>Autenticação com ${provider}</title>
+                    <style>
+                        body { background: #000000; color: #F3F4F6; font-family: sans-serif; display: flex; flex-direction: column; align-items: center; justify-content: center; height: 100vh; margin: 0; }
+                        .box { background: #121212; padding: 30px; border-radius: 16px; text-align: center; border: 1px solid #262626; width: 80%; max-width: 350px; }
+                        h2 { margin-bottom: 20px; color: #E50914; }
+                        input { width: 100%; padding: 12px; margin: 10px 0; background: #1A1A1A; border: 1px solid #262626; border-radius: 8px; color: white; box-sizing: border-box; }
+                        button { width: 100%; background: #E50914; color: white; border: none; padding: 12px; border-radius: 8px; font-weight: bold; cursor: pointer; margin-top: 15px; }
+                    </style>
+                </head>
+                <body>
+                    <div class="box">
+                        <h2>Login via ${provider}</h2>
+                        <input type="text" id="username" placeholder="Nome de Usuário" value="Regina Vieira">
+                        <input type="email" id="useremail" placeholder="E-mail" value="regina@nivelo.com">
+                        <button onclick="confirmar()">Conectar ao Nivelo</button>
+                    </div>
+                    <script>
+                        function confirmar() {
+                            const name = document.getElementById('username').value || 'Regina Vieira';
+                            const email = document.getElementById('useremail').value || 'suporte@nivelo.com';
+                            window.opener.postMessage({ type: 'SOCIAL_SUCCESS', name, email }, '*');
+                            window.close();
+                        }
+                    <\/script>
+                </body>
+                </html>
+            `);
+        }
+
+        window.addEventListener('message', function(event) {
+            if(event.data && event.data.type === 'SOCIAL_SUCCESS') {
+                currentUser = { name: event.data.name, email: event.data.email };
+                enterApplication();
+            }
+        });
+
+        function handleLogin(e) {
+            e.preventDefault();
+            const email = document.getElementById('login-email').value.trim().toLowerCase();
+            const password = document.getElementById('login-password').value;
+            let users = JSON.parse(localStorage.getItem('nivelo_users')) || [];
+            let match = users.find(u => u.email === email && u.password === password);
+
+            if(match) { currentUser = match; enterApplication(); } 
+            else { showToast('Dados incorretos!', 'danger'); }
+        }
+
+        function handleRegister(e) {
+            e.preventDefault();
+            const name = document.getElementById('reg-name').value.trim();
+            const email = document.getElementById('reg-email').value.trim().toLowerCase();
+            const password = document.getElementById('reg-password').value;
+
+            let users = JSON.parse(localStorage.getItem('nivelo_users')) || [];
+            if(users.some(u => u.email === email)) { return showToast('E-mail já cadastrado!', 'danger'); }
+
+            users.push({ name, email, password });
+            localStorage.setItem('nivelo_users', JSON.stringify(users));
+            currentUser = { name, email };
+            enterApplication();
+        }
+
+        function enterApplication() {
+            document.getElementById('auth-screen').style.display = 'none';
+            document.getElementById('app-screen').style.display = 'block';
+            
+            document.getElementById('user-display-name').textContent = currentUser.name;
+            document.getElementById('user-avatar').textContent = currentUser.name.charAt(0).toUpperCase();
+            
+            document.getElementById('profile-name').value = currentUser.name;
+            document.getElementById('profile-email').value = currentUser.email;
+
+            renderDashboard();
+            renderPedidos();
+            showToast(`Painel Nivelo carregado com sucesso!`, 'success');
+        }
+
+        function handleForceClearAll() {
+            if(confirm("Tem certeza que deseja apagar permanentemente todas as Ordens de Serviço e Pedidos da lista?")) {
+                localStorage.setItem('nivelo_orders', JSON.stringify([]));
+                localStorage.setItem('nivelo_pedidos', JSON.stringify([]));
+                renderDashboard();
+                renderPedidos();
+                showToast("Todos os dados do aplicativo foram limpos!", "danger");
+            }
+        }
+
+        function handleUpdateProfile(e) {
+            e.preventDefault();
+            const updatedName = document.getElementById('profile-name').value.trim();
+            const updatedEmail = document.getElementById('profile-email').value.trim();
+
+            currentUser.name = updatedName;
+            currentUser.email = updatedEmail;
+            
+            document.getElementById('user-display-name').textContent = updatedName;
+            document.getElementById('user-avatar').textContent = updatedName.charAt(0).toUpperCase();
+            
+            showToast('Perfil modificado com sucesso!', 'success');
+        }
+
+        /* ENGINE FINANCEIRO INTEGRADO */
+        function getOrders() { 
+            let o = localStorage.getItem('nivelo_orders');
+            if (!o) return [];
+            try { return JSON.parse(o); } catch(e) { return []; }
+        }
+        function saveOrders(orders) { localStorage.setItem('nivelo_orders', JSON.stringify(orders)); }
+
+        function formatReal(val) {
+            if (isNaN(val)) val = 0;
+            return "R$ " + val.toFixed(2).replace('.', ',');
+        }
+
+        function handleAddOrder(e) {
+            e.preventDefault();
+            const desc = document.getElementById('order-desc').value.trim();
+            const valUnit = parseFloat(document.getElementById('order-val').value) || 0;
+            const qty = parseInt(document.getElementById('order-qty').value) || 1;
+            const gastos = parseFloat(document.getElementById('order-gastos').value) || 0;
+            const paid = parseFloat(document.getElementById('order-paid').value) || 0;
+
+            const totalBruto = valUnit * qty;
+            const lucro = totalBruto - gastos;
+            const saldoRestante = totalBruto - paid;
+            const status = saldoRestante <= 0 ? 'Concluído' : 'Pendente';
+
+            const newOrder = { id: Date.now(), desc, qty, valUnit, totalBruto, gastos, lucro, paid, saldoRestante, status };
+            let orders = getOrders();
+            orders.unshift(newOrder);
+            saveOrders(orders);
+
+            document.getElementById('order-form').reset();
+            document.getElementById('order-qty').value = "1";
+            document.getElementById('order-gastos').value = "0.00";
+            document.getElementById('order-paid').value = "0.00";
+
+            renderDashboard();
+            showToast('Movimentação incluída!', 'success');
+        }
+
+        function updateOrderInline(id, field, value) {
+            let orders = getOrders();
+            let order = orders.find(o => o.id === id);
+            
+            if(order) {
+                let parsedVal = parseFloat(value);
+                if (isNaN(parsedVal)) parsedVal = 0;
+
+                if(field === 'gastos') {
+                    order.gastos = parsedVal;
+                } else if(field === 'paid') {
+                    order.paid = parsedVal;
+                }
+
+                order.lucro = order.totalBruto - order.gastos;
+                order.saldoRestante = order.totalBruto - order.paid;
+                
+                if(order.saldoRestante <= 0) {
+                    order.status = 'Concluído';
+                } else {
+                    order.status = 'Pendente';
+                }
+
+                saveOrders(orders);
+                
+                const cellLucro = document.getElementById(`lucro-${id}`);
+                const cellRestante = document.getElementById(`restante-${id}`);
+                const selectStatus = document.getElementById(`status-${id}`);
+
+                if(cellLucro) {
+                    cellLucro.textContent = formatReal(order.lucro);
+                    cellLucro.style.color = order.lucro >= 0 ? 'var(--accent-success)' : 'var(--accent-danger)';
+                }
+                if(cellRestante) {
+                    cellRestante.textContent = formatReal(order.saldoRestante);
+                    cellRestante.style.color = order.saldoRestante > 0 ? 'var(--accent-warning)' : 'var(--text-main)';
+                }
+                if(selectStatus) {
+                    selectStatus.value = order.status;
+                }
+                
+                calculateTopMetrics();
+            }
+        }
+
+        function changeStatus(id, newStatus) {
+            let orders = getOrders();
+            let order = orders.find(o => o.id === id);
+            if(order) {
+                order.status = newStatus;
+                if(newStatus === 'Concluído') {
+                    order.paid = order.totalBruto;
+                    order.saldoRestante = 0;
+                    
+                    const inputPaid = document.getElementById(`input-paid-${id}`);
+                    if(inputPaid) inputPaid.value = order.paid.toFixed(2);
+                }
+                saveOrders(orders);
+                
+                const cellRestante = document.getElementById(`restante-${id}`);
+                if(cellRestante) {
+                    cellRestante.textContent = formatReal(order.saldoRestante);
+                    cellRestante.style.color = 'var(--text-main)';
+                }
+                
+                calculateTopMetrics();
+            }
+        }
+
+        function calculateTopMetrics() {
+            const orders = getOrders();
+            let bruto = 0, lucro = 0, saldo = 0;
+
+            orders.forEach(o => {
+                let currentBruto = parseFloat(o.totalBruto) || 0;
+                let currentGastos = parseFloat(o.gastos) || 0;
+                let currentPaid = parseFloat(o.paid) || 0;
+
+                bruto += currentBruto;
+                lucro += (currentBruto - currentGastos);
+                saldo += (currentBruto - currentPaid);
+            });
+
+            const mBruto = document.getElementById('metric-bruto');
+            const mLucro = document.getElementById('metric-lucro');
+            const mSaldo = document.getElementById('metric-saldo');
+
+            if (mBruto) mBruto.textContent = formatReal(bruto);
+            if (mLucro) mLucro.textContent = formatReal(lucro);
+            if (mSaldo) mSaldo.textContent = formatReal(saldo);
+        }
+
+        function deleteOrder(id) {
+            let orders = getOrders();
+            orders = orders.filter(o => o.id !== id);
+            saveOrders(orders);
+            renderDashboard();
+            showToast('Registro excluído.', 'danger');
+        }
+
+        function renderDashboard() {
+            const orders = getOrders();
+            const tbody = document.getElementById('orders-table-body');
+            if (!tbody) return;
+            
+            tbody.innerHTML = '';
+
+            orders.forEach(order => {
+                let vUnit = parseFloat(order.valUnit) || 0;
+                let tBruto = parseFloat(order.totalBruto) || 0;
+                let gast = parseFloat(order.gastos) || 0;
+                let luc = parseFloat(order.lucro) || 0;
+                let pd = parseFloat(order.paid) || 0;
+                let sRest = parseFloat(order.saldoRestante) || 0;
+
+                const tr = document.createElement('tr');
+                tr.innerHTML = `
+                    <td style="font-weight:500;">${order.desc}</td>
+                    <td>${order.qty}</td>
+                    <td>${formatReal(vUnit)}</td>
+                    <td style="font-weight:600;">${formatReal(tBruto)}</td>
+                    <td>
+                        <input type="number" step="0.01" class="table-input" value="${gast.toFixed(2)}" 
+                            oninput="updateOrderInline(${order.id}, 'gastos', this.value)">
+                    </td>
+                    <td id="lucro-${order.id}" style="font-weight:700; color: ${luc >= 0 ? 'var(--accent-success)' : 'var(--accent-danger)'};">
+                        ${formatReal(luc)}
+                    </td>
+                    <td>
+                        <input type="number" step="0.01" id="input-paid-${order.id}" class="table-input" value="${pd.toFixed(2)}" 
+                            oninput="updateOrderInline(${order.id}, 'paid', this.value)">
+                    </td>
+                    <td id="restante-${order.id}" style="color:${sRest > 0 ? 'var(--accent-warning)' : 'var(--text-main)'}; font-weight:600;">
+                        ${formatReal(sRest)}
+                    </td>
+                    <td>
+                        <select id="status-${order.id}" class="status-select" onchange="changeStatus(${order.id}, this.value)">
+                            <option value="Pendente" ${order.status === 'Pendente' ? 'selected' : ''}>Pendente</option>
+                            <option value="Concluído" ${order.status === 'Concluído' ? 'selected' : ''}>Concluído</option>
+                        </select>
+                    </td>
+                    <td style="text-align: right;">
+                        <button class="action-btn delete" onclick="deleteOrder(${order.id})"><i data-lucide="trash-2" style="width:16px;"></i></button>
+                    </td>
+                `;
+                tbody.appendChild(tr);
+            });
+
+            if(orders.length === 0) {
+                tbody.innerHTML = `<tr><td colspan="10" style="text-align:center; color:var(--text-muted); padding:24px;">Nenhuma movimentação registrada.</td></tr>`;
+            }
+
+            calculateTopMetrics();
+            lucide.createIcons();
+        }
+
+        /* GERENCIADOR DE PEDIDOS */
+        function getPedidos() { 
+            let p = localStorage.getItem('nivelo_pedidos');
+            if (!p) return [];
+            try { return JSON.parse(p); } catch(e) { return []; }
+        }
+        function savePedidos(p) { localStorage.setItem('nivelo_pedidos', JSON.stringify(p)); }
+
+        function handleAddPedido(e) {
+            e.preventDefault();
+            const cliente = document.getElementById('pedido-cliente').value.trim();
+            const item = document.getElementById('pedido-item').value.trim();
+            const data = document.getElementById('pedido-data').value;
+
+            const newPed = { id: Math.floor(Math.random() * 900) + 100, cliente, item, data, etapa: 'Design Base' };
+            let p = getPedidos();
+            p.unshift(newPed);
+            savePedidos(p);
+
+            document.getElementById('order-status-form').reset();
+            renderPedidos();
+            showToast('Pedido adicionado à produção!', 'success');
+        }
+
+        function updateEtapaPedido(id, novaEtapa) {
+            let p = getPedidos();
+            let match = p.find(item => item.id === id);
+            if(match) {
+                match.etapa = novaEtapa;
+                savePedidos(p);
+                showToast('Fluxo de produção atualizado!', 'success');
+            }
+        }
+
+        function deletePedido(id) {
+            let p = getPedidos();
+            p = p.filter(item => item.id !== id);
+            savePedidos(p);
+            renderPedidos();
+            showToast('Pedido removido.', 'danger');
+        }
+
+        function renderPedidos() {
+            const p = getPedidos();
+            const tbody = document.getElementById('pedidos-table-body');
+            if (!tbody) return;
+            
+            tbody.innerHTML = '';
+
+            p.forEach(item => {
+                let dateFormated = item.data ? item.data.split('-').reverse().join('/') : '---';
+                const tr = document.createElement('tr');
+                tr.innerHTML = `
+                    <td>#${item.id}</td>
+                    <td style="font-weight:600;">${item.cliente}</td>
+                    <td>${item.item}</td>
+                    <td>${dateFormated}</td>
+                    <td>
+                        <select class="status-select" onchange="updateEtapaPedido(${item.id}, this.value)">
+                            <option value="Design Base" ${item.etapa === 'Design Base' ? 'selected' : ''}>Design / Vetorização</option>
+                            <option value="Aprovação" ${item.etapa === 'Aprovação' ? 'selected' : ''}>Aprovação do Cliente</option>
+                            <option value="Produção" ${item.etapa === 'Produção' ? 'selected' : ''}>Produção / Estampa</option>
+                            <option value="Entregue" ${item.etapa === 'Entregue' ? 'selected' : ''}>Entregue ✔️</option>
+                        </select>
+                    </td>
+                    <td style="text-align: right;">
+                        <button class="action-btn delete" onclick="deletePedido(${item.id})"><i data-lucide="trash-2" style="width:16px;"></i></button>
+                    </td>
+                `;
+                tbody.appendChild(tr);
+            });
+
+            if(p.length === 0) {
+                tbody.innerHTML = `<tr><td colspan="6" style="text-align:center; color:var(--text-muted); padding:24px;">Fila de produção vazia.</td></tr>`;
+            }
+            lucide.createIcons();
+        }
+    </script>
+</body>
+</html>
